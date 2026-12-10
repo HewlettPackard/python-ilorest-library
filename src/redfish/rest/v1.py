@@ -21,6 +21,7 @@
 
 import base64
 import hashlib
+import ipaddress
 import logging
 import sys
 from six.moves.urllib.parse import urlparse
@@ -43,6 +44,22 @@ LOGGER = logging.getLogger(__name__)
 
 
 # ---------End of debug logger---------
+
+
+def bracket_ipv6(host):
+    """Wrap a bare IPv6 address in brackets so it can be used as a URL host.
+
+    :param host: Host name or IP address without a scheme.
+    :type host: str
+    :returns: The host, bracketed if it is an IPv6 address.
+    :rtype: str
+    """
+    try:
+        if ipaddress.ip_address(host).version == 6:
+            return "[%s]" % host
+    except ValueError:
+        pass
+    return host
 
 
 class ServerDownOrUnreachableError(Exception):
@@ -102,7 +119,7 @@ class RestClientBase(object):
         if not base_url or base_url.startswith("blobstore://"):
             self.connection = Blobstore2Connection(**conn_kwargs)
         elif not base_url.startswith("https://"):
-            base_url = "https://" + base_url
+            base_url = "https://" + bracket_ipv6(base_url)
             _ = conn_kwargs.pop("username", None)
             _ = conn_kwargs.pop("password", None)
             _ = conn_kwargs.pop("sessionid", None)
