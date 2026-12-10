@@ -201,8 +201,8 @@ class Typesandpathdefines(object):
                     self.ilogen = next(iter(rootresp.get("Oem", {}).get(comp, {}).get("Manager", {}))).get(
                         "ManagerType"
                     )
-                    self.ilover = next(iter(rootresp.get("Oem", {}).get("Hpe", {}).get("Manager", {}))).get(
-                    "ManagerFirmwareVersion", None
+                    self.ilover = next(iter(rootresp.get("Oem", {}).get(comp, {}).get("Manager", {}))).get(
+                        "ManagerFirmwareVersion", None
                     )
                     if self.ilogen.split(" ")[-1] == "CM":
                         # Assume iLO 4 types in Moonshot
