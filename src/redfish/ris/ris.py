@@ -631,7 +631,7 @@ class RisMonolith(Dictable):
         if (path.endswith("?page=1") or path.endswith(".json")) and not loadcomplete:
             # Don't download schemas in crawl unless we are loading absolutely everything
             return
-        elif path == "/" or "telemetry" in path.lower() or not path.startswith("/redfish/v1"):
+        elif path == "/" or "telemetry" in path.lower() or not path.startswith(("/redfish/v1", "/rest/v1")):
             return
         elif not includelogs:
             # Only include logs when asked as there can be an extreme amount of entries
